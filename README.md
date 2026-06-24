@@ -131,3 +131,7 @@ The included tests validate RSVP updates, no-answer handling, and retry filterin
 - Keep `.env` out of git; it is ignored by default.
 - Use LiveKit Cloud logs and SIP provider logs together when debugging failed dials.
 - The JSON backend is intentionally simple for demos. For concurrent production campaigns, use a real transactional database.
+
+## License
+
+MIT License. See `LICENSE` for details.
