@@ -1,0 +1,40 @@
+[
+  {
+    "id": "A1",
+    "first_name": "Aarav",
+    "last_name": "Patel",
+    "phone": "+14155550101",
+    "status": "pending",
+    "guests_count": null,
+    "attempts": 0,
+    "history": []
+  },
+  {
+    "id": "A2",
+    "first_name": "Maya",
+    "last_name": "Shah",
+    "phone": "+14155550102",
+    "status": "pending",
+    "guests_count": null,
+    "attempts": 0,
+    "history": []
+  },
+  {
+    "id": "A3",
+    "first_name": "Jordan",
+    "last_name": "Lee",
+    "phone": "+14155550103",
+    "status": "confirmed",
+    "guests_count": 2,
+    "attempts": 1,
+    "history": [
+      {
+        "timestamp": "2026-06-20T18:30:00Z",
+        "event": "status_changed",
+        "status": "confirmed",
+        "note": "Seed record for demo data."
+      }
+    ]
+  }
+]
+

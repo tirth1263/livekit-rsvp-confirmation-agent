@@ -1,0 +1,25 @@
+[project]
+name = "livekit-rsvp-confirmation-agent"
+version = "0.1.0"
+description = "Outbound LiveKit voice agent that confirms event RSVPs over SIP calls and updates a JSON-backed database."
+readme = "README.md"
+requires-python = ">=3.10,<4.0"
+dependencies = [
+  "livekit-agents[cartesia,deepgram,openai,silero]~=1.6",
+  "livekit-api>=1.0,<2.0",
+  "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+

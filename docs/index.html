@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LiveKit RSVP Confirmation Agent</title>
+    <meta
+      name="description"
+      content="Outbound LiveKit voice agent for confirming event RSVPs over SIP calls."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="LiveKit RSVP Confirmation Agent home">
+        <span class="brand-mark"></span>
+        <span>LiveKit RSVP Agent</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#flow">Flow</a>
+        <a href="#stack">Stack</a>
+        <a href="#setup">Setup</a>
+        <a class="repo-link" href="https://github.com/tirth1263/livekit-rsvp-confirmation-agent">
+          GitHub
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Outbound voice automation for event teams</p>
+          <h1>LiveKit RSVP Confirmation Agent</h1>
+          <p class="lede">
+            A production-ready Python voice agent that calls pending attendees, confirms
+            attendance, captures guest counts, and updates an RSVP database.
+          </p>
+          <div class="hero-actions" aria-label="Project actions">
+            <a class="button primary" href="https://github.com/tirth1263/livekit-rsvp-confirmation-agent">
+              View Repository
+            </a>
+            <a class="button secondary" href="#setup">Run the Agent</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Agent operations dashboard">
+          <img src="assets/agent-console.png" alt="RSVP agent operations console" />
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Project highlights">
+        <div>
+          <span>4</span>
+          <p>LLM function tools</p>
+        </div>
+        <div>
+          <span>5</span>
+          <p>RSVP statuses</p>
+        </div>
+        <div>
+          <span>3</span>
+          <p>Default dial attempts</p>
+        </div>
+        <div>
+          <span>1</span>
+          <p>JSON mock database</p>
+        </div>
+      </section>
+
+      <section id="flow" class="band">
+        <div class="section-heading">
+          <p class="eyebrow">Call lifecycle</p>
+          <h2>From pending RSVP to updated record</h2>
+        </div>
+        <div class="flow-grid">
+          <article>
+            <span>01</span>
+            <h3>Find pending attendees</h3>
+            <p>`dispatch.py` reads `data/attendees.json` and selects records still waiting for a response.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Dispatch the worker</h3>
+            <p>Each call gets a dedicated LiveKit room and metadata that links the worker to an attendee.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Place a SIP call</h3>
+            <p>LiveKit Telephony dials the attendee through a stored outbound SIP trunk.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Update the RSVP</h3>
+            <p>The voice agent uses tools to mark confirmed, declined, maybe, or no answer.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack" class="stack-section">
+        <div class="section-heading">
+          <p class="eyebrow">Runtime stack</p>
+          <h2>Built from realtime voice primitives</h2>
+        </div>
+        <div class="stack-list">
+          <div><strong>LiveKit Agents</strong><span>Session orchestration and worker runtime</span></div>
+          <div><strong>LiveKit SIP</strong><span>Outbound PSTN calls through your trunk</span></div>
+          <div><strong>Deepgram Nova-3</strong><span>Streaming speech-to-text</span></div>
+          <div><strong>Nebius Token Factory</strong><span>Llama LLM with tool calling</span></div>
+          <div><strong>Cartesia Sonic-3</strong><span>Streaming text-to-speech</span></div>
+          <div><strong>Silero</strong><span>Voice activity detection</span></div>
+        </div>
+      </section>
+
+      <section id="setup" class="setup">
+        <div class="section-heading">
+          <p class="eyebrow">Developer setup</p>
+          <h2>Run it with real event data</h2>
+        </div>
+        <div class="terminal" role="img" aria-label="Setup commands">
+          <pre><code>cp .env.example .env
+uv sync
+uv run python agent.py dev
+uv run python dispatch.py --dry-run
+uv run python dispatch.py --id A1</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>LiveKit RSVP Confirmation Agent</span>
+      <a href="https://github.com/tirth1263/livekit-rsvp-confirmation-agent">github.com/tirth1263</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
